@@ -1,0 +1,225 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde-oscuro: #2e4a28;
+  --verde-medio: #4e7c4a;
+  --verde-claro: #8bbd8b;
+  --cafe: #7b5e3b;
+  --beige: #f4f0e6;
+  --texto: #2f2f2f;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--beige);
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--verde-oscuro), var(--cafe));
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #fff;
+  padding: 5px;
+}
+
+nav {
+  background: var(--verde-medio);
+  border-bottom: 4px solid var(--cafe);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 1rem 2rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+nav a.active {
+  background: var(--cafe);
+}
+
+main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  min-height: 300px;
+}
+
+footer {
+  background: var(--verde-oscuro);
+  color: #f9f9f9;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Estilos para acordeones */
+.acordeon {
+  margin: 20px 0;
+}
+
+.acordeon-item {
+  margin-bottom: 15px;
+  border: 1px solid var(--verde-claro);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.acordeon-item:last-child {
+  margin-bottom: 0;
+}
+
+.acordeon-header {
+  width: 100%;
+  padding: 15px 20px;
+  background: var(--verde-medio);
+  color: white;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.acordeon-header:hover {
+  background: var(--verde-oscuro);
+}
+
+.acordeon-icon {
+  transition: transform 0.3s;
+}
+
+.acordeon-header.active .acordeon-icon {
+  transform: rotate(180deg);
+}
+
+.acordeon-content {
+  padding: 0;
+  background: #f9f9f9;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.acordeon-content.active {
+  padding: 20px;
+  max-height: 500px;
+}
+
+.acordeon-content ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.acordeon-content li {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.tabla-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.tabla-plan {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla-plan th,
+.tabla-plan td {
+  border: 1px solid var(--verde-claro);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-plan th {
+  background: var(--verde-medio);
+  color: white;
+  font-weight: bold;
+}
+
+.tabla-plan tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.tabla-plan tr:hover {
+  background: #f0f7f0;
+}
+
+.fase-header {
+  background: var(--verde-oscuro) !important;
+  color: white;
+  font-size: 16px;
+}
+
+.fase-header td {
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.btn-descargar {
+  background: white;
+  color: var(--cafe);
+  border: 2px solid var(--cafe);
+  padding: 15px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-descargar:hover {
+  background: var(--cafe);
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-descargar:active {
+  transform: scale(0.95);
+}
